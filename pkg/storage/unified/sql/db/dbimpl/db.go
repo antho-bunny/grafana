@@ -41,6 +41,11 @@ func (d sqlDB) QueryRowContext(ctx context.Context, query string, args ...any) d
 }
 
 func (d sqlDB) BeginTx(ctx context.Context, opts *sql.TxOptions) (db.Tx, error) {
+	// The libsql HTTP driver does not support read-only transactions
+	// or custom isolation levels. Use default transaction options.
+	if d.driverName == "libsql" && opts != nil {
+		opts = nil
+	}
 	tx, err := d.DB.BeginTx(ctx, opts)
 	if err != nil {
 		return nil, err

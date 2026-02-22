@@ -120,9 +120,11 @@ var supportedDialects = map[string]dialectFunc{
 	MySQL:                  NewMysqlDialect,
 	SQLite:                 NewSQLite3Dialect,
 	Postgres:               NewPostgresDialect,
+	LibSQL:                 NewLibSQLDialect,
 	MySQL + "WithHooks":    NewMysqlDialect,
 	SQLite + "WithHooks":   NewSQLite3Dialect,
 	Postgres + "WithHooks": NewPostgresDialect,
+	LibSQL + "WithHooks":   NewLibSQLDialect,
 }
 
 func NewDialect(driverName string) Dialect {

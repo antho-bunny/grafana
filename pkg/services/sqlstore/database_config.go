@@ -129,6 +129,12 @@ func (dbCfg *DatabaseConfig) readConfig(cfg *setting.Cfg) error {
 	dbCfg.LogQueries = sec.Key("log_queries").MustBool(false)
 	dbCfg.DeleteAutoGenIDs = sec.Key("delete_auto_gen_ids").MustBool(false)
 
+	// LibSQL/Turso: env vars override config if LIBSQL_URL is set
+	if libsqlURL := os.Getenv("LIBSQL_URL"); libsqlURL != "" {
+		dbCfg.Type = migrator.LibSQL
+		dbCfg.Host = libsqlURL
+	}
+
 	return nil
 }
 
@@ -207,6 +213,21 @@ func (dbCfg *DatabaseConfig) buildConnectionString(cfg *setting.Cfg, features fe
 		}
 
 		cnnstr += buildExtraConnectionString('&', dbCfg.UrlQueryParams)
+	case migrator.LibSQL:
+		libsqlURL := dbCfg.Host
+		if libsqlURL == "" {
+			return fmt.Errorf("libsql database type requires LIBSQL_URL environment variable or host to be set")
+		}
+		authToken := os.Getenv("LIBSQL_AUTH_TOKEN")
+		if authToken != "" {
+			if strings.Contains(libsqlURL, "?") {
+				cnnstr = libsqlURL + "&authToken=" + authToken
+			} else {
+				cnnstr = libsqlURL + "?authToken=" + authToken
+			}
+		} else {
+			cnnstr = libsqlURL
+		}
 	default:
 		return fmt.Errorf("unknown database type: %s", dbCfg.Type)
 	}

@@ -12,6 +12,7 @@ const (
 	SQLite   = "sqlite3"
 	MySQL    = "mysql"
 	MSSQL    = "mssql"
+	LibSQL   = "libsql"
 )
 
 type Migration interface {

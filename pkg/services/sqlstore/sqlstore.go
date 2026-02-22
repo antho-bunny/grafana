@@ -14,6 +14,7 @@ import (
 	"github.com/go-sql-driver/mysql"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq"
+	_ "github.com/tursodatabase/libsql-client-go/libsql"
 	"github.com/prometheus/client_golang/prometheus"
 
 	"github.com/grafana/grafana/pkg/util/sqlite"
@@ -251,6 +252,9 @@ func (ss *SQLStore) initEngine(engine *xorm.Engine) error {
 	ss.log.Info("Connecting to DB", "dbtype", ss.dbCfg.Type)
 	if ss.dbCfg.Type == migrator.SQLite {
 		ss.log.Info("Using SQLite driver", "driver", sqlite.DriverType())
+	}
+	if ss.dbCfg.Type == migrator.LibSQL {
+		ss.log.Info("Using LibSQL driver (Turso)")
 	}
 	if ss.dbCfg.Type == migrator.SQLite && strings.HasPrefix(ss.dbCfg.ConnectionString, "file:") &&
 		!strings.HasPrefix(ss.dbCfg.ConnectionString, "file::memory:") {

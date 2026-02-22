@@ -702,6 +702,10 @@ require (
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
 
+require github.com/tursodatabase/libsql-client-go v0.0.0-20251219100830-236aa1ff8acc
+
+require github.com/coder/websocket v1.8.14 // indirect
+
 replace (
 	// Use fork of crewjam/saml with fixes for some issues until changes get merged into upstream
 	github.com/crewjam/saml => github.com/grafana/saml v0.4.15-0.20240917091248-ae3bbdad8a56
